@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install TriageMate — AI triage for Jira Service Management</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.6; color: #172b4d; }
+  h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.6em; }
+  .meta { color: #5e6c84; }
+  .install-btn { display: inline-block; background: #0052cc; color: #fff; font-weight: 600; font-size: 1.1em; padding: 0.7em 1.6em; border-radius: 6px; text-decoration: none; margin: 0.6em 0; }
+  .install-btn:hover { background: #0747a6; }
+  .note { background: #f4f5f7; border-left: 4px solid #0052cc; padding: 0.8em 1em; margin: 1em 0; }
+  .warn { background: #fff8e6; border-left: 4px solid #ff8b00; padding: 0.8em 1em; margin: 1em 0; }
+  code { background: #f4f5f7; padding: 0.1em 0.4em; border-radius: 3px; }
+  .small { color: #5e6c84; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>TriageMate — Install</h1>
+<p>A Rovo agent for Jira Service Management that classifies new requests, finds the best person to handle each one, and drafts the first reply. AI recommends, a human decides.</p>
+
+<p><a class="install-btn" href="https://developer.atlassian.com/console/install/5423324e-16fb-4127-81d4-1fd58751a9d9?signature=AYABeOV7m8IyT1NJ2cvMf%2Bj5a%2BIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBIXV1VYLU%2BVwT%2Fxgx0HgBzgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCBCcnGrjaBQsu84pQIBEIA70mCIO4Apy3z5CJEsbBdfx5bNzR25K0vTTtGafPUGsTfhGdZt740QBvZy8M5Iv6mPTsjuQgB2Zm2crKoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHFfNY2OEaYAMf7BAziA1VhAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMm8Dvs7XO0%2FPpP55%2FAgEQgDuaW2r5Ty6I4sp3%2Fxkzd9Zz5VEEndaoQXxrbjun9TA7dYrpSwHQop9yCUINC5W9PKnq643jGN3IdGt9ygAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd%2BFUlInKFZH2wW97XVDZ5YAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxyul518gRhyZD%2BWR4CARCAO0RVEvAjss98DkLzvfIWcYMXyOnHkOYFms4vJXx8hmrn3YdE9VPkih%2B0UAoJ%2BOWJXvXtdX35V%2BRaxdm%2FAgAAAAAMAAAQAAAAAAAAAAAAAAAAAH1W3W%2FUAJsbELwGOwlgtQz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIltc%2FXtcOjYx6MJvAxIbMYBI4xHknjCO2yOmJGlPk%2Flhf4gEW8J79XewgbSiaGM7w4Rkn1pvp2T%2FNVWFEDnu0tc4w%3D&product=jira">Install TriageMate</a></p>
+<p class="small">The button opens Atlassian's install page for this app. You need to be a site admin of the Jira site you install it on.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li>A Jira Cloud site with <strong>Jira Service Management</strong> (any plan that includes JSM). A Forge demo site works too.</li>
+  <li>Rovo must be available on the site for the chat agent. The issue panel works without Rovo.</li>
+  <li>The app asks for read/write access to Jira work and service desk requests, and read access to the Teamwork Graph (workload and team data). It stores no data outside your site.</li>
+</ul>
+
+<div class="note">
+<strong>Before you start — 3 things to know:</strong>
+<ol>
+  <li><strong>Wait 5–10 minutes after installing</strong> before talking to the Rovo agent — Rovo needs time to index the new agent. If your first message fails with “The request was invalid”, wait a little and try again. The issue panel works immediately.</li>
+  <li><strong>On a fresh site, generate demo data first.</strong> A brand-new site has no resolved requests, so expert search has nothing to work with. Ask the agent “Generate demo requests for testing” first.</li>
+  <li><strong>Nothing is assigned or sent without your confirmation.</strong> TriageMate recommends; you decide.</li>
+</ol>
+</div>
+
+<h2>Install in 3 steps</h2>
+<ol>
+  <li>Click <strong>Install TriageMate</strong> above and choose your Jira site.</li>
+  <li>Review and approve the permissions (Jira work, service desk requests, Teamwork Graph read access).</li>
+  <li>Wait 5–10 minutes for Rovo to index the agent, then open Rovo and pick TriageMate.</li>
+</ol>
+
+<h2>What to try in 3 minutes (Quick Start)</h2>
+<ol>
+  <li><strong>Generate demo data:</strong> in Rovo, say “Generate demo requests for testing” and confirm. This creates 12 open demo requests and 6 resolved history items in your IT Support project, so expert search has data to work with. The demo data is clearly labelled [DEMO] and only exists so you can try the full flow on a fresh site — the product does not depend on fake data.</li>
+  <li><strong>Open a sample request:</strong> open any of the new [DEMO] requests in your JSM project.</li>
+  <li><strong>Run AI triage:</strong> in Rovo, say “Triage the newest unassigned requests”. The agent classifies the request, finds ranked experts with evidence, and drafts a first reply.</li>
+  <li><strong>Review the expert evidence:</strong> each candidate shows how many similar requests they resolved, how many open requests they currently have, and whether they worked in a team with the reporter — with links to the actual resolved requests.</li>
+  <li><strong>Approve assignment and reply:</strong> confirm in the chat, or use the TriageMate panel inside the request to assign with one click. Nothing is assigned or posted until you say so.</li>
+</ol>
+
+<h2>What the Teamwork Graph adds</h2>
+<p>TriageMate does not just query Jira. For every candidate it reads from the Teamwork Graph, permission-filtered to run as you:</p>
+<ul>
+  <li><strong>Current workload</strong> — how many open requests each candidate has right now, so the busiest person is not picked by default.</li>
+  <li><strong>Team relationships</strong> — whether the candidate works in a team with the person who reported the request.</li>
+  <li><strong>Evidence chain</strong> — the recommendation is a transparent score (2 points per similar resolved request, minus half a point per open request, plus 2 for sharing a team with the reporter), and every candidate is shown with the resolved requests behind the score. No black box.</li>
+</ul>
+<p>The graph is read-only for this app: it consumes Teamwork Graph data, it does not write to the graph.</p>
+
+<h2>Why TriageMate when Jira already has AI triage?</h2>
+<p>Jira Service Management's built-in AI (Premium/Enterprise) routes requests to a queue or team and can auto-assign them. TriageMate does something different: it <strong>names the individual expert</strong> — ranked by who actually resolved similar requests, who has capacity right now, and who worked with the reporter — and <strong>shows the evidence</strong> for that choice, so a human can judge it. It also puts the same expert search inside every request as an issue panel (usable even where Rovo is not available), exposes the expert tools over MCP for other agents, and ships a one-click demo data generator so the whole flow can be tried on a fresh site in minutes. And it never assigns or sends anything without a human confirming first.</p>
+
+<h2>Known limitations</h2>
+<ul>
+  <li><strong>Jira Service Management only.</strong> The app works in JSM service projects, not in plain Jira Software projects.</li>
+  <li><strong>Rovo needs 5–10 minutes after install</strong> to index the new agent. The issue panel is unaffected and works right away.</li>
+  <li><strong>Fresh sites need demo data.</strong> With no resolved requests on the site, expert search returns no candidates until you generate demo data (or until the team has real history).</li>
+  <li><strong>Panel classification is keyword-based.</strong> The issue panel classifies with a keyword rule set; the Rovo agent classifies with the model. If the panel is unsure it says so instead of guessing.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+  <li>Project page (Codegeist 2026): <a href="https://devpost.com/software/triagemate-ai-triage-for-jira-service-management">devpost.com/software/triagemate-ai-triage-for-jira-service-management</a></li>
+  <li>Demo video: <a href="https://youtu.be/NGlBLJh_ZiM">youtu.be/NGlBLJh_ZiM</a></li>
+  <li>Source code: <a href="https://github.com/xiaohuzi955800/triagemate">github.com/xiaohuzi955800/triagemate</a></li>
+  <li>Privacy policy: <a href="https://xiaohuzi955800.github.io/triagemate/">xiaohuzi955800.github.io/triagemate</a></li>
+</ul>
+
+<p class="small">TriageMate — Codegeist 2026 entry by Huzi Xiao (individual developer). Contact: xiaohuzi955800@gmail.com. Page updated 4 December 2026.</p>
+</body>
+</html>
