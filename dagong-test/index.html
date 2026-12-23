@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>测测你是打工三人组里的谁</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff3e0,#ffe0e6 55%,#e3f2fd);min-height:100vh;color:#333}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:26px;line-height:1.35;text-align:center}
+.sub{text-align:center;color:#888;margin:10px 0 18px;font-size:14px;line-height:1.6}
+.trio{display:flex;justify-content:center;gap:18px;font-size:56px;margin:14px 0}
+.trio span{text-align:center}
+.trio small{display:block;font-size:13px;color:#666;margin-top:4px}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:#ff5a5f;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:#fff;color:#ff5a5f;border:2px solid #ff5a5f}
+.progress{height:8px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar{height:100%;background:linear-gradient(90deg,#ff8a5c,#ff5a5f);width:0;transition:width .3s}
+.qnum{font-size:13px;color:#999;margin-bottom:14px}
+.q{font-size:19px;font-weight:700;line-height:1.5;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:12px;border:2px solid #eee;border-radius:14px;background:#fff;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:active{border-color:#ff5a5f;background:#fff5f5}
+.back{background:none;border:0;color:#999;font-size:14px;cursor:pointer;padding:6px 0}
+.result-emoji{font-size:84px;text-align:center;margin:10px 0}
+.result-name{font-size:28px;font-weight:800;text-align:center}
+.match{text-align:center;color:#ff5a5f;font-weight:700;margin:8px 0 14px}
+.desc{line-height:1.8;font-size:15px;color:#555}
+.tags{text-align:center;margin:14px 0}
+.tag{display:inline-block;background:#fff0f0;color:#e0484d;border-radius:99px;padding:5px 13px;margin:3px;font-size:13px}
+.dim{margin:10px 0}
+.dim label{display:flex;justify-content:space-between;font-size:14px;color:#666;margin-bottom:4px}
+.dim .track{height:9px;background:#f0f0f0;border-radius:99px;overflow:hidden}
+.dim .fill{height:100%;border-radius:99px}
+.note{font-size:12px;color:#aaa;text-align:center;line-height:1.7;margin-top:18px}
+.hidden{display:none}
+#poster{width:100%;border-radius:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 首页 -->
+<div class="card" id="home">
+  <h1>测测你是打工三人组<br>里的谁</h1>
+  <div class="trio">
+    <span>🍅<small>番茄</small></span>
+    <span>🦐<small>虾虾</small></span>
+    <span>🌽<small>玉米</small></span>
+  </div>
+  <p class="sub">20道打工日常题，3分钟测完<br>看看你的打工性格藏着哪种超能力</p>
+  <button class="btn" onclick="start()">开始测试</button>
+  <p class="note">本测试为趣味娱乐，结果不代表任何专业评估<br>请勿用于医疗、心理诊断或重大决策</p>
+</div>
+
+<!-- 答题 -->
+<div class="card hidden" id="quiz">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="qnum" id="qnum"></div>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+  <button class="back" id="backBtn" onclick="goBack()">← 上一题</button>
+</div>
+
+<!-- 结果 -->
+<div class="card hidden" id="result">
+  <p class="sub" style="margin:0">你的打工身份是</p>
+  <div class="result-emoji" id="rEmoji"></div>
+  <div class="result-name" id="rName"></div>
+  <div class="match" id="rMatch"></div>
+  <p class="desc" id="rDesc"></p>
+  <div class="tags" id="rTags"></div>
+  <div id="rDims"></div>
+  <button class="btn" onclick="makePoster()">生成结果海报</button>
+  <img id="poster" class="hidden" alt="结果海报">
+  <a id="dl" class="hidden" download="打工三人组测试结果.png"><button class="btn ghost">保存海报图片</button></a>
+  <p class="note" id="saveTip" style="display:none">手机上也可以长按海报保存到相册</p>
+  <button class="btn ghost" onclick="restart()">再测一次</button>
+  <p class="note">本测试为趣味娱乐，结果不代表任何专业评估<br>测完发给朋友，看看你们组队是什么阵容</p>
+</div>
+
+</div>
+<script>
+// 六个维度：0行动 1抗压 2社交 3创意 4靠谱 5松弛
+var DIMS=["行动力","抗压力","社交力","创意力","靠谱度","松弛感"];
+var DIM_COLORS=["#ff5a5f","#ff8a5c","#ffb84d","#4db6ac","#5c8aff","#ab7be8"];
+var RESULTS=[
+ {emoji:"🍅",name:"番茄冲锋队长",tags:["说干就干","气场两米","天生带队"],
+  desc:"你是团队里的发动机。任务一来别人还在观望，你已经冲出去把第一步迈完了。你的热情能感染全组，deadline越近你越兴奋。提醒一句：冲之前偶尔回头看看队友跟上没有，你的速度不是谁都追得上。"},
+ {emoji:"🦐",name:"虾虾抗压王者",tags:["越忙越稳","临危不乱","定海神针"],
+  desc:"活越多你越冷静，别人崩溃的时候你还在一条条理清单。改需求、加急单、突发状况，在你这儿都是小场面。团队有你在就不会散。提醒一句：能扛不等于该全扛，累了就说，别把自己熬成虾干。"},
+ {emoji:"🌽",name:"玉米社交达人",tags:["人缘爆棚","气氛担当","跨部门桥梁"],
+  desc:"茶水间、群聊、聚餐，哪里有你哪里热闹。难搞的同事你能聊顺，卡住的流程你一个招呼就通。你是团队的润滑剂，很多事成在你的好人缘。提醒一句：热心肠也要留点电量给自己。"},
+ {emoji:"🍅",name:"番茄灵感大厨",tags:["点子源泉","不走寻常路","脑洞大开"],
+  desc:"同样的任务到你手里，总能变出新花样。别人交作业，你交作品；别人想破头，你灵光一闪。你的创意是团队的宝藏。提醒一句：好点子也要落地，记得给灵感留个收尾的时间。"},
+ {emoji:"🦐",name:"虾虾靠谱管家",tags:["事事有回音","细节控","放心交给我"],
+  desc:"交到你手里的事，件件有着落。你的清单、备份和提醒救过团队无数次，领导最放心的就是你。靠谱是你最硬的招牌。提醒一句：不用事事满分，偶尔放过自己，天不会塌。"},
+ {emoji:"🌽",name:"玉米松弛大师",tags:["心态超稳","会休息","拒绝内耗"],
+  desc:"你深谙打工的真谛：活要干好，觉也要睡好。别人内耗到失眠，你准时下班去吃好吃的。你的松弛不是摆烂，是把力气用在刀刃上。提醒一句：关键时刻该冲还是要冲，你的实力不止于此。"}
+];
+// 每题4个选项，选项后数字为维度编号
+var QUESTIONS=[
+ ["周一早上闹钟响了，你的第一反应是？",[["弹射起床，今天也要大干一场",0],["先在心里把今天的活排个序",4],["看看群里有没有新八卦",2],["再眯五分钟，天塌不下来",5]]],
+ ["领导突然说有个急活，今天必须交，你？",[["二话不说，撸袖子开干",0],["深呼吸，拆解任务逐个击破",1],["先稳住节奏，不被急活带乱",1],["想想有没有更聪明的干法",3]]],
+ ["开会时大家吵成一团，你通常？",[["拍板：先试我的方案",0],["默默记录，最后给出靠谱总结",4],["先喝口水，等大家冷静再说",5],["提出一个所有人没想到的角度",3]]],
+ ["你的工位是什么样？",[["东西不多，随时准备出发",0],["文件分类整齐，找啥都快",4],["零食管够，同事常来串门",2],["贴满灵感便签和小摆件",3]]],
+ ["项目做到一半需求全改了，你？",[["先确认新需求，列好变更清单",4],["心态稳住，先评估影响再动手",1],["找需求方聊聊到底想要啥",2],["正好，之前的方案我也不满意",3]]],
+ ["周五下午五点，活还没干完，你？",[["加速冲刺，绝不带回家",0],["按计划推进，稳扎稳打",1],["咬牙扛住，干完再走",1],["先把最重要的交了，剩下的周一说",5]]],
+ ["同事把活搞砸了来找你，你？",[["我来收尾，你看着学",0],["别慌，一步步补救",1],["先安慰两句，再一起想办法",2],["帮他复盘，下次怎么避免",4]]],
+ ["你最受不了哪种工作状态？",[["拖拖拉拉，半天没进展",0],["朝令夕改，没有章法",4],["一个人闷头干，没人说话",2],["重复劳动，一点新意没有",3]]],
+ ["发工资那天你会？",[["想想怎么让这笔钱发挥更大作用",3],["存一部分，留一部分，安排明白",4],["请同事喝奶茶，快乐分享",2],["犒劳自己一顿好的，心安理得",5]]],
+ ["团队要选一个人汇报，你？",[["我上，讲得最有劲",0],["提前把材料核对三遍再上",4],["谁上都行，我在台下鼓掌",5],["做一份让人眼前一亮的PPT",3]]],
+ ["半夜收到工作消息，你？",[["秒回处理，压力不过夜",1],["看一眼重要程度，不急就睡",5],["回个表情包，气氛不能冷",2],["记进待办清单，明天不忘",4]]],
+ ["你理想的工作节奏是？",[["不慌不忙，按自己的节奏来",5],["忙但有序，一切在掌控中",1],["有说有笑，团队像朋友",2],["自由发挥，不被条条框框束缚",3]]],
+ ["遇到完全没做过的新任务，你？",[["先上手，边做边学",0],["查资料列步骤，心里有底再动",4],["问问做过的人，取取经",2],["琢磨有没有全新的解法",3]]],
+ ["连续加班一周后，你的状态？",[["还能再战，越战越勇",1],["累但撑得住，知道轻重缓急",1],["下班就躺平，谁也别找我",5],["必须给自己放个假回血",5]]],
+ ["你的手机备忘录里最多的是？",[["目标清单，完成就划掉",0],["待办事项和重要日期",4],["想去的店和想躺的周末",5],["随手记下的灵感碎片",3]]],
+ ["如果能给团队加一种超能力，你选？",[["瞬间移动到客户面前",0],["时间暂停，把活干完",1],["一键下班，准时消失",5],["复制分身，一人当三人用",3]]],
+ ["年会表演节目，你会？",[["拉上同事，组队上台",2],["负责后勤统筹，保障全场",4],["组个队，大家一起上",2],["编个原创节目，惊艳全场",3]]],
+ ["工作出错被领导点名，你？",[["当场认领，马上改",0],["冷静分析，拿出补救方案",1],["事后请领导喝咖啡聊聊",2],["睡一觉，明天再复盘",5]]],
+ ["你觉得自己在团队里最像？",[["发动机，推动所有人往前",0],["安全气囊，关键时刻兜底",1],["开心果，气氛全靠我",2],["百宝箱，总有新点子",3]]],
+ ["下班后的你通常？",[["运动出汗，把压力排掉",1],["整理明天要用的东西",4],["和朋友聚餐聊天",2],["追剧打游戏，彻底放空",5]]]
+];
+
+var answers=[],cur=0;
+function computeResult(ans){
+  var scores=[0,0,0,0,0,0];
+  for(var i=0;i<ans.length;i++){scores[QUESTIONS[i][1][ans[i]][1]]++;}
+  var best=0;
+  for(var j=1;j<6;j++){if(scores[j]>scores[best])best=j;}
+  var match=Math.round(70+scores[best]/ans.length*30);
+  return {index:best,scores:scores,match:match};
+}
+function show(id){
+  ["home","quiz","result"].forEach(function(x){
+    document.getElementById(x).classList.toggle("hidden",x!==id);
+  });
+  window.scrollTo(0,0);
+}
+function start(){answers=[];cur=0;show("quiz");render();}
+function restart(){show("home");}
+function render(){
+  document.getElementById("bar").style.width=(cur/QUESTIONS.length*100)+"%";
+  document.getElementById("qnum").textContent="第 "+(cur+1)+" / "+QUESTIONS.length+" 题";
+  document.getElementById("qtext").textContent=QUESTIONS[cur][0];
+  document.getElementById("backBtn").style.visibility=cur===0?"hidden":"visible";
+  var box=document.getElementById("opts");box.innerHTML="";
+  QUESTIONS[cur][1].forEach(function(o,i){
+    var b=document.createElement("button");
+    b.className="opt";b.textContent="ABCD"[i]+". "+o[0];
+    b.onclick=function(){pick(i);};
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  answers[cur]=i;
+  if(cur<QUESTIONS.length-1){cur++;render();}
+  else{showResult();}
+}
+function goBack(){if(cur>0){cur--;render();}}
+var lastResult=null;
+function showResult(){
+  var r=computeResult(answers);lastResult=r;
+  var res=RESULTS[r.index];
+  document.getElementById("rEmoji").textContent=res.emoji;
+  document.getElementById("rName").textContent=res.name;
+  document.getElementById("rMatch").textContent="匹配度 "+r.match+"%";
+  document.getElementById("rDesc").textContent=res.desc;
+  document.getElementById("rTags").innerHTML=res.tags.map(function(t){
+    return '<span class="tag">'+t+'</span>';}).join("");
+  var max=Math.max.apply(null,r.scores)||1;
+  document.getElementById("rDims").innerHTML=DIMS.map(function(d,i){
+    return '<div class="dim"><label><span>'+d+'</span><span>'+r.scores[i]+'</span></label>'+
+      '<div class="track"><div class="fill" style="width:'+(r.scores[i]/max*100)+
+      '%;background:'+DIM_COLORS[i]+'"></div></div></div>';
+  }).join("");
+  document.getElementById("poster").classList.add("hidden");
+  document.getElementById("dl").classList.add("hidden");
+  document.getElementById("saveTip").style.display="none";
+  show("result");
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  var line="",yy=y;
+  for(var i=0;i<text.length;i++){
+    var test=line+text[i];
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=text[i];yy+=lh;}
+    else line=test;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy;
+}
+function makePoster(){
+  var r=lastResult,res=RESULTS[r.index];
+  var c=document.createElement("canvas");c.width=1080;c.height=1440;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,1440);
+  g.addColorStop(0,"#fff3e0");g.addColorStop(.55,"#ffe0e6");g.addColorStop(1,"#e3f2fd");
+  x.fillStyle=g;x.fillRect(0,0,1080,1440);
+  x.fillStyle="#ffffff";
+  x.beginPath();
+  if(x.roundRect)x.roundRect(60,60,960,1320,48);else x.rect(60,60,960,1320);
+  x.fill();
+  x.textAlign="center";x.fillStyle="#999";x.font="36px sans-serif";
+  x.fillText("测测你是打工三人组里的谁",540,160);
+  x.font="220px sans-serif";x.fillText(res.emoji,540,420);
+  x.fillStyle="#333";x.font="bold 84px sans-serif";x.fillText(res.name,540,540);
+  x.fillStyle="#ff5a5f";x.font="bold 44px sans-serif";
+  x.fillText("匹配度 "+r.match+"%",540,620);
+  x.fillStyle="#555";x.font="38px sans-serif";x.textAlign="left";
+  var y=wrapText(x,res.desc,140,710,800,58);
+  // 维度条
+  var max=Math.max.apply(null,r.scores)||1;var by=y+90;
+  x.font="34px sans-serif";
+  DIMS.forEach(function(d,i){
+    x.fillStyle="#666";x.textAlign="left";x.fillText(d,140,by+34);
+    x.fillStyle="#f0f0f0";x.fillRect(300,by,560,30);
+    x.fillStyle=DIM_COLORS[i];x.fillRect(300,by,560*r.scores[i]/max,30);
+    by+=62;
+  });
+  x.textAlign="center";x.fillStyle="#bbb";x.font="30px sans-serif";
+  x.fillText("番茄 · 虾虾 · 玉米 打工三人组",540,1310);
+  x.fillText("趣味娱乐测试，结果仅供参考",540,1358);
+  var url=c.toDataURL("image/png");
+  var img=document.getElementById("poster");
+  img.src=url;img.classList.remove("hidden");
+  var dl=document.getElementById("dl");
+  dl.href=url;dl.classList.remove("hidden");
+  document.getElementById("saveTip").style.display="block";
+  img.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
