@@ -203,25 +203,25 @@ function makePoster(){
   if(x.roundRect)x.roundRect(60,60,960,1320,48);else x.rect(60,60,960,1320);
   x.fill();
   x.textAlign="center";x.fillStyle="#999";x.font="36px sans-serif";
-  x.fillText("测测你是打工三人组里的谁",540,160);
-  x.font="220px sans-serif";x.fillText(res.emoji,540,420);
-  x.fillStyle="#333";x.font="bold 84px sans-serif";x.fillText(res.name,540,540);
-  x.fillStyle="#ff5a5f";x.font="bold 44px sans-serif";
-  x.fillText("匹配度 "+r.match+"%",540,620);
-  x.fillStyle="#555";x.font="38px sans-serif";x.textAlign="left";
-  var y=wrapText(x,res.desc,140,710,800,58);
-  // 维度条
-  var max=Math.max.apply(null,r.scores)||1;var by=y+90;
-  x.font="34px sans-serif";
+  x.fillText("测测你是打工三人组里的谁",540,130);
+  x.font="170px sans-serif";x.fillText(res.emoji,540,330);
+  x.fillStyle="#333";x.font="bold 76px sans-serif";x.fillText(res.name,540,440);
+  x.fillStyle="#ff5a5f";x.font="bold 42px sans-serif";
+  x.fillText("匹配度 "+r.match+"%",540,510);
+  x.fillStyle="#555";x.font="36px sans-serif";x.textAlign="left";
+  var y=wrapText(x,res.desc,130,580,820,52);
+  // 维度条：固定在描述下方，底部留足页脚空间防重叠
+  var max=Math.max.apply(null,r.scores)||1;var by=Math.max(y+56,840);
+  x.font="32px sans-serif";
   DIMS.forEach(function(d,i){
-    x.fillStyle="#666";x.textAlign="left";x.fillText(d,140,by+34);
-    x.fillStyle="#f0f0f0";x.fillRect(300,by,560,30);
-    x.fillStyle=DIM_COLORS[i];x.fillRect(300,by,560*r.scores[i]/max,30);
-    by+=62;
+    x.fillStyle="#666";x.textAlign="left";x.fillText(d,140,by+28);
+    x.fillStyle="#f0f0f0";x.fillRect(300,by,560,28);
+    x.fillStyle=DIM_COLORS[i];x.fillRect(300,by,560*r.scores[i]/max,28);
+    by+=54;
   });
   x.textAlign="center";x.fillStyle="#bbb";x.font="30px sans-serif";
-  x.fillText("番茄 · 虾虾 · 玉米 打工三人组",540,1310);
-  x.fillText("趣味娱乐测试，结果仅供参考",540,1358);
+  x.fillText("番茄 · 虾虾 · 玉米 打工三人组",540,by+56);
+  x.fillText("趣味娱乐测试，结果仅供参考",540,by+104);
   var url=c.toDataURL("image/png");
   var img=document.getElementById("poster");
   img.src=url;img.classList.remove("hidden");
